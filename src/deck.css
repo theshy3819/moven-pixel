@@ -655,7 +655,7 @@ a {
 .sv-items {
   margin-top: 44px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   border-top: 2px solid currentColor;
 }
 .sv-items.one {
@@ -664,10 +664,10 @@ a {
 }
 .sv-items li {
   position: relative;
-  padding: 17px 0 17px 34px;
+  padding: 15px 0 15px 46px;
   border-bottom: 1px solid var(--line);
-  font-size: 23px;
-  font-weight: 620;
+  font-size: 36px;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 .dark .sv-items li {
@@ -677,9 +677,10 @@ a {
   content: '';
   position: absolute;
   left: 4px;
-  top: 27px;
-  width: 11px;
-  height: 14px;
+  top: 50%;
+  margin-top: -10px;
+  width: 15px;
+  height: 20px;
   background: var(--violet);
   transform: skewX(-30deg);
 }
@@ -760,11 +761,11 @@ a {
   margin-top: 56px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  width: 900px;
+  gap: 56px;
+  width: 1100px;
 }
 .vd-groups h3 {
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--soft);
   padding-bottom: 14px;
@@ -773,6 +774,10 @@ a {
 .vd-groups .sv-items {
   border-top: 0;
   margin-top: 0;
+}
+.vd-groups .sv-items li {
+  font-size: 32px;
+  padding-left: 38px;
 }
 .vd-groups .sv-items li {
   font-size: 22px;
