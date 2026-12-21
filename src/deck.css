@@ -789,8 +789,8 @@ a {
 .rl-out {
   position: absolute;
   left: 120px;
-  top: 470px;
-  font-size: 250px;
+  top: 870px;
+  font-size: 170px;
   font-weight: 800;
   letter-spacing: -0.055em;
   line-height: 1;
@@ -802,23 +802,16 @@ a {
 }
 .rl-track {
   position: absolute;
-  left: 700px;
-  top: 380px;
-  display: flex;
-  align-items: flex-start;
-  gap: 56px;
+  left: var(--pad);
+  right: var(--pad);
+  top: 390px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 28px;
   z-index: 2;
 }
 .reel {
-  width: 250px;
-  flex: none;
   position: relative;
-}
-.reel.lo {
-  margin-top: 130px;
-}
-.reel.mid {
-  margin-top: 54px;
 }
 .rf {
   aspect-ratio: 9 / 16;
@@ -837,7 +830,7 @@ a {
   z-index: 5;
 }
 .reel:hover .rf {
-  transform: scale(1.14);
+  transform: translateY(-10px);
 }
 .reel figcaption {
   margin-top: 16px;

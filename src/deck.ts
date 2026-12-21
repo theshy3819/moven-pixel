@@ -129,22 +129,11 @@ const SPECIAL: Record<string, (s: HTMLElement, tl: gsap.core.Timeline, steps: ((
         .to({}, { duration: 2.2 })
     })
   },
-  reels(s, tl, steps) {
+  reels(s, tl) {
+    // 한 줄로 고르게 놓고, 왼쪽부터 차례로 올라온다
     const reels = [...s.querySelectorAll<HTMLElement>('.reel')]
-    const travel = gsap.timeline({ paused: true })
-    reels.forEach((r) => travel.fromTo(r, { x: 0 }, { x: -1250 * +(r.dataset.v ?? 1), ease: 'none', duration: 1 }, 0))
-    travel.fromTo(s.querySelector('.rl-out'), { x: 0 }, { x: -420, ease: 'none', duration: 1 }, 0)
-    tl.fromTo(reels, { autoAlpha: 0, x: (i) => 420 * +(reels[i].dataset.v ?? 1) }, { autoAlpha: 1, x: 0, duration: 1.4, ease: 'expo.out', stagger: 0.06 }, 0.3)
-    tl.fromTo(s.querySelector('.rl-out'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 0.2)
-    // 휠·단계로 같은 흐름을 앞뒤로 움직인다. 릴스마다 속도가 다르다.
-    let p = 0
-    const to = (v: number) => {
-      p = gsap.utils.clamp(0, 1, v)
-      gsap.to(travel, { progress: p, duration: 0.9, ease: 'power3.out', overwrite: true, onUpdate: syncVideos })
-    }
-    reelsWheel = (dy) => to(p + dy / 2400)
-    steps.push(() => gsap.to(travel, { progress: (p = 0.5), duration: 1.1, ease: 'power3.inOut', onUpdate: syncVideos }))
-    steps.push(() => gsap.to(travel, { progress: (p = 1), duration: 1.1, ease: 'power3.inOut', onUpdate: syncVideos }))
+    tl.fromTo(reels, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 }, 0.3)
+    tl.fromTo(s.querySelector('.rl-out'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 0.6)
   },
 }
 
